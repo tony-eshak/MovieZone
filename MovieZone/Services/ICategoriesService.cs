@@ -4,6 +4,6 @@ namespace MovieZone.Services
 {
     public interface ICategoriesService
     {
-        IEnumerable<SelectListItem> GetSelectLists();
+        IEnumerable<SelectListItem> GetSelectLists(); //sss
     }
 }
