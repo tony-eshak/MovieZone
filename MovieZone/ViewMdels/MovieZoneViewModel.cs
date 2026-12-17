@@ -11,6 +11,6 @@ namespace MovieZone.ViewModels
         public int CategoryId { get; set; }
         public IEnumerable<SelectListItem>? Categories { get; set; }
         public List<int> SelectedPlatformIds { get; set; } = new();
-        public IEnumerable<SelectListItem>? Platforms { get; set; }
+        public IEnumerable<SelectListItem>? Platforms { get; set; } = Enumerable.Empty<SelectListItem>();
     }
 }

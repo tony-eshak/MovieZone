@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\assets\Images\Movies\" />
     <Folder Include="wwwroot\lib\bootstrap-icons\" />
   </ItemGroup>
 

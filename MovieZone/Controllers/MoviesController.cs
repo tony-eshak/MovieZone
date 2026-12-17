@@ -54,17 +54,17 @@ namespace MovieZone.Controllers
                     string coverPath = string.Empty;
                     if (model.Cover != null && model.Cover.Length > 0)
                     {
-                        var imagesFolder = Path.Combine(_env.WebRootPath, "images");
-                        Directory.CreateDirectory(imagesFolder);
+                        var moviesFolder = Path.Combine(_env.WebRootPath, "assets", "Images", "Movies");
+                        Directory.CreateDirectory(moviesFolder);
 
                         string extension = Path.GetExtension(model.Cover.FileName);
                         string newFileName = $"{Guid.NewGuid()}{extension}";
-                        var uploadPath = Path.Combine(imagesFolder, newFileName);
+                        var uploadPath = Path.Combine(moviesFolder, newFileName);
 
                         await using var stream = new FileStream(uploadPath, FileMode.Create);
                         await model.Cover.CopyToAsync(stream);
 
-                        coverPath = $"/images/{newFileName}";
+                        coverPath = $"/assets/Images/Movies/{newFileName}";
                     }
 
                     var movie = new Movie
@@ -75,18 +75,12 @@ namespace MovieZone.Controllers
                         CategoryId = model.CategoryId
                     };
 
-                    foreach (var platformId in model.SelectedPlatformIds.Distinct())
-                    {
-                        movie.MoviePlatforms.Add(new MoviePlatform
-                        {
-                            PlatformId = platformId
-                        });
-                    }
+                    AttachSelectedPlatforms(movie, model.SelectedPlatformIds);
 
                     _context.Movies.Add(movie);
                     await _context.SaveChangesAsync();
 
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Index", "Home");
                 }
                 catch (Exception ex)
                 {
@@ -110,6 +104,22 @@ namespace MovieZone.Controllers
                     Text = p.Name
                 })
                 .ToListAsync();
+        }
+
+        private static void AttachSelectedPlatforms(Movie movie, IEnumerable<int>? selectedPlatformIds)
+        {
+            if (selectedPlatformIds == null)
+            {
+                return;
+            }
+
+            foreach (var platformId in selectedPlatformIds.Distinct())
+            {
+                movie.MoviePlatforms.Add(new MoviePlatform
+                {
+                    PlatformId = platformId
+                });
+            }
         }
     }
 }

@@ -9,8 +9,11 @@ builder.Services.AddDbContext<DBcontext>(opetions => opetions.UseSqlServer(conne
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddScoped<ICategoriesService, CategoriesService>(); var app = builder.Build();
+builder.Services.AddScoped<ICategoriesService, CategoriesService>();
+builder.Services.AddScoped<IPlatformsService, PlatformsService>();
+builder.Services.AddScoped<IMoviesService, MoviesService>();
 
+var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

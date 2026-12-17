@@ -15,7 +15,7 @@ partial class DBcontextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215200406_InitialCreate";
+    public override string LastMigrationId => "20261217133115_IntialCreate2";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -224,7 +224,7 @@ partial class DBcontextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("MovieZone.Models.MoviePlatform", b =>
             {
                 b.HasOne("MovieZone.Models.Movie", "Movie")
-                    .WithMany("platforms")
+                    .WithMany("MoviePlatforms")
                     .HasForeignKey("MovieId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
@@ -242,7 +242,7 @@ partial class DBcontextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("MovieZone.Models.Movie", b =>
             {
-                b.Navigation("platforms");
+                b.Navigation("MoviePlatforms");
             });
 #pragma warning restore 612, 618
     }

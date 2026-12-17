@@ -8,6 +8,5 @@
         public int PlatformId { get; set; }
         public Platform Platform { get; set; } = default;
 
-        public ICollection<MoviePlatform> MoviePlatforms { get; set; } = new List<MoviePlatform>();
     }
 }
