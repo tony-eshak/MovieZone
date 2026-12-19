@@ -1,9 +1,11 @@
-﻿using MovieZone.Controllers;
+﻿using MovieZone.Models;
+using MovieZone.ViewModels;
 
 namespace MovieZone.Services
 {
     public interface IMoviesService
     {
-        Task Create(CreateMovieFormViewModel Movie);
+        IEnumerable<Movie> GetAll();
+        Task Create(CreateMovieFormViewModel model);
     }
 }

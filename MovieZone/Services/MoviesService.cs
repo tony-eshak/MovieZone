@@ -1,51 +1,58 @@
-﻿using MovieZone.Controllers;
+﻿using MovieZone.Models;
+using MovieZone.ViewModels;
 
 namespace MovieZone.Services
 {
     public class MoviesService : IMoviesService
     {
         private readonly DBcontext _context;
-        private readonly IWebHostEnvironment _WebHostEnvironment;
+        private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly string _imagesPath;
 
         public MoviesService(DBcontext context, IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
-            _WebHostEnvironment = webHostEnvironment;
-            _imagesPath = $"{_WebHostEnvironment.WebRootPath}/assets/Images/Movies";
+            _webHostEnvironment = webHostEnvironment;
+            _imagesPath = Path.Combine(_webHostEnvironment.WebRootPath, "assets", "Images", "Movies");
         }
-       
-        public IEnumerable<SelectListItem> GetSelectLists()
+
+        public IEnumerable<Movie> GetAll()
         {
-            return _context.Platforms
-                .OrderBy(p => p.Name)
+            return _context.Movies
                 .AsNoTracking()
-                .Select(p => new SelectListItem
-                {
-                    Value = p.Id.ToString(),
-                    Text = p.Name
-                })
                 .ToList();
         }
+
         public async Task Create(CreateMovieFormViewModel model)
         {
-            var CoverName = $"{Guid.NewGuid()}{Path.GetExtension(model.Cover.FileName)}";
+            string coverName = string.Empty;
 
-            var path = Path.Combine(_imagesPath, CoverName);
+            if (model.Cover != null && model.Cover.Length > 0)
+            {
+                Directory.CreateDirectory(_imagesPath);
+                coverName = $"{Guid.NewGuid()}{Path.GetExtension(model.Cover.FileName)}";
+                var path = Path.Combine(_imagesPath, coverName);
 
-            using var stream = File.Create(path);
-            await model.Cover.CopyToAsync(stream);
+                await using var stream = File.Create(path);
+                await model.Cover.CopyToAsync(stream);
+            }
 
             Movie movie = new()
             {
                 Name = model.Name,
                 Description = model.Description,
                 CategoryId = model.CategoryId,
-                Cover = model.Cover.ToString(),
-                MoviePlatforms = model.SelectedPlatforms.Select(p => new MoviePlatform { PlatformId = p }).ToList()
+                Cover = coverName,
+                MoviePlatforms = model.SelectedPlatforms
+                    .Distinct()
+                    .Select(p => new MoviePlatform { PlatformId = p })
+                    .ToList()
             };
-            _context.Add(movie);
-            _context.SaveChanges();
+
+            await _context.Movies.AddAsync(movie);
+            await _context.SaveChangesAsync();
         }
+
+     
     }
 }

@@ -6,9 +6,16 @@ namespace MovieZone.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IMoviesService _moviesService;
+        public HomeController(IMoviesService moviesService)
+        {
+            _moviesService = moviesService;
+        }
+
         public IActionResult Index()
         {
-            return View();
+            var Movies = _moviesService.GetAll();
+            return View(Movies);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
