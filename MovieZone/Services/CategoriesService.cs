@@ -6,7 +6,6 @@ namespace MovieZone.Services
     public class CategoriesService : ICategoriesService
     {
         private readonly DBcontext _context;
-
         public CategoriesService(DBcontext context)
         {
             _context = context;
@@ -21,8 +20,8 @@ namespace MovieZone.Services
                 {
                     Value = c.Id.ToString(),
                     Text = c.Name
-                })
-                .ToList();
+                }).OrderBy(c => c.Text).ToList();
+                
         }
     }
 }
