@@ -45,3 +45,50 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/*start my custom style*/
+
+/* Add Movie page: form on the left, cover preview on the right */
+.create-movie-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.create-movie-form {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.create-movie-preview {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .create-movie-layout {
+        flex-direction: column;
+    }
+
+    .create-movie-form {
+        flex-basis: auto;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+.cover-preview {
+    width: 100%;
+    height: calc(100vh - 140px);
+    min-height: 400px;
+    object-fit: fill;
+    border: 8px solid #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/*End my custom style */
