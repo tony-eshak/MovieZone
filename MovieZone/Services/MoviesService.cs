@@ -19,6 +19,8 @@ namespace MovieZone.Services
         public IEnumerable<Movie> GetAll()
         {
             return _context.Movies
+                .Include(m => m.MoviePlatforms)
+                    .ThenInclude(mp => mp.Platform)
                 .AsNoTracking()
                 .ToList();
         }
