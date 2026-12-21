@@ -19,8 +19,9 @@
         <div class="movie-details-info">
             <h1>@Model.Name</h1>
 
+            <h5>Category</h5>
             <p class="mb-3">
-                <span class="badge bg-primary fs-6">@Model.Category.Name</span>
+                <span class="badge theme-primary movie-details-category">@Model.Category?.Name</span>
             </p>
 
             <h5>Description</h5>

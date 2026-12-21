@@ -130,6 +130,11 @@ body {
     min-width: 0;
 }
 
+.movie-details-category {
+    font-size: 1rem;
+    padding: 0.4em 0.9em;
+}
+
 .movie-details-description {
     white-space: pre-line;
 }
