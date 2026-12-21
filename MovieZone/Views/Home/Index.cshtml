@@ -17,7 +17,9 @@
         @if (!string.IsNullOrWhiteSpace(movie.Cover))
         {
             var coverUrl = movie.Cover.StartsWith("/") ? movie.Cover : $"/assets/Images/Movies/{movie.Cover}";
-            <img src="@coverUrl" alt="@movie.Name" style="max-height: 200px;" />
+            <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">
+                <img src="@coverUrl" alt="@movie.Name" style="max-height: 200px;" />
+            </a>
         }
         @if (movie.MoviePlatforms.Any())
         {

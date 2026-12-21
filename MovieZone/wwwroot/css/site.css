@@ -108,4 +108,47 @@ body {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
+/* Movie details page: big cover on the left, info on the right */
+.movie-details {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.movie-details-cover {
+    flex: 0 0 55%;
+    width: 55%;
+    max-height: 80vh;
+    object-fit: cover;
+    border: 8px solid #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.movie-details-info {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.movie-details-description {
+    white-space: pre-line;
+}
+
+.movie-details-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+@media (max-width: 768px) {
+    .movie-details {
+        flex-direction: column;
+    }
+
+    .movie-details-cover {
+        width: 100%;
+        flex-basis: auto;
+    }
+}
+
 /*End my custom style */

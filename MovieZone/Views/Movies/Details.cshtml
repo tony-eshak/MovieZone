@@ -1,0 +1,51 @@
+@model Movie
+
+@{
+    ViewData["Title"] = Model.Name;
+    var coverUrl = string.IsNullOrWhiteSpace(Model.Cover)
+        ? null
+        : Model.Cover.StartsWith("/") ? Model.Cover : $"/assets/Images/Movies/{Model.Cover}";
+}
+
+<div class="mt-4">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary mb-4">&larr; Back</a>
+
+    <div class="movie-details">
+        @if (coverUrl is not null)
+        {
+            <img class="movie-details-cover" src="@coverUrl" alt="@Model.Name" />
+        }
+
+        <div class="movie-details-info">
+            <h1>@Model.Name</h1>
+
+            <p class="mb-3">
+                <span class="badge bg-primary fs-6">@Model.Category.Name</span>
+            </p>
+
+            <h5>Description</h5>
+            <p class="movie-details-description">
+                @(string.IsNullOrWhiteSpace(Model.Description) ? "No description." : Model.Description)
+            </p>
+
+            <h5>Platforms</h5>
+            @if (Model.MoviePlatforms.Any())
+            {
+                <div class="movie-platforms">
+                    @foreach (var mp in Model.MoviePlatforms)
+                    {
+                        <span class="movie-details-platform">
+                            <img class="platform-icon" src="@Url.Content($"~/assets/Images/Platforms/{mp.Platform.Icon}")"
+                                 alt="@mp.Platform.Name" />
+                            @mp.Platform.Name
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No platforms.</p>
+            }
+        </div>
+    </div>
+</div>

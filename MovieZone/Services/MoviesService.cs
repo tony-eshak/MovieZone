@@ -25,6 +25,16 @@ namespace MovieZone.Services
                 .ToList();
         }
 
+        public Movie? GetById(int id)
+        {
+            return _context.Movies
+                .Include(m => m.Category)
+                .Include(m => m.MoviePlatforms)
+                    .ThenInclude(mp => mp.Platform)
+                .AsNoTracking()
+                .SingleOrDefault(m => m.Id == id);
+        }
+
         public async Task Create(CreateMovieFormViewModel model)
         {
             string coverName = string.Empty;

@@ -24,6 +24,15 @@ namespace MovieZone.Controllers
             return View();
         }
 
+        public IActionResult Details(int id)
+        {
+            var movie = _moviesService.GetById(id);
+            if (movie is null)
+                return NotFound();
+
+            return View(movie);
+        }
+
         [HttpGet]
         public IActionResult Create()
         {
