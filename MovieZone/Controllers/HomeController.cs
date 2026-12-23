@@ -17,7 +17,7 @@ namespace MovieZone.Controllers
             var Movies = _moviesService.GetAll();
             return View(Movies);
         }
-
+        
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
@@ -25,3 +25,4 @@ namespace MovieZone.Controllers
         }
     }
 }
+//
