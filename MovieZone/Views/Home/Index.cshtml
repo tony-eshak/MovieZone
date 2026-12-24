@@ -1,23 +1,40 @@
-﻿@using MovieZone.Models
-@model IEnumerable<Movie>
-
-@{
-    ViewData["Title"] = "Home Page";
+﻿@{
+    ViewData["Title"] = "MovieZone";
+    var searchTerm = ViewData["SearchTerm"] as string;
+    var searchError = ViewData["SearchError"] as string;
 }
 
-<a class="btn btn-primary btn-lg mb-4" asp-controller="Movies" asp-action="Create">
-    <i class="bi bi-plus-circle-dotted"></i>
-    Add Movie
-</a>
-
-@foreach (var movie in Model)
-{
-    <div class="mb-3">
-        <p>@movie.Name</p>
-        @if (!string.IsNullOrWhiteSpace(movie.Cover))
+<div class="home-content">
+    <h1 class="home-headline">You Will Watch Unlimited Movies, TV shows, and more</h1>
+    <form class="home-search" asp-controller="Home" asp-action="Search" method="post">
+        <label class="visually-hidden" for="searchTerm">Search movies by name</label>
+        <div class="input-group">
+            <input class="form-control" id="searchTerm" name="searchTerm" type="search"
+                   placeholder="Search movies by name" required pattern=".*\S.*"
+                   title="Enter a movie name to search." value="@searchTerm" />
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                Search
+            </button>
+        </div>
+        @if (!string.IsNullOrEmpty(searchError))
         {
-            var coverUrl = movie.Cover.StartsWith("/") ? movie.Cover : $"/assets/Images/Movies/{movie.Cover}";
-            <img src="@coverUrl" alt="@movie.Name" style="max-height: 200px;" />
+            <p class="text-danger mt-2 mb-0" role="alert">@searchError</p>
         }
+    </form>
+    
+    <div class="home-feature-grid">
+        <article class="home-feature-card">
+            <h2>Enjoy on your TV</h2>
+            <p>Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Netflix, Blu-ray players, and more.</p>
+            <img class="home-feature-icon" src="~/lib/bootstrap-icons/icons/tv.svg" alt="" />
+        </article>
+        <article class="home-feature-card">
+            <h2>Watch everywhere</h2>
+            <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+            <img class="home-feature-icon" src="~/lib/bootstrap-icons/icons/phone.svg" alt="" />
+        </article>
     </div>
-}
+
+    <p class="home-signature">Tony</p>
+</div>

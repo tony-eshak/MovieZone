@@ -15,7 +15,7 @@ partial class DBcontextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217133115_IntialCreate2";
+    public override string LastMigrationId => "20261221204219_UpdatePlatformIcons";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -175,37 +175,37 @@ partial class DBcontextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 1,
-                        Icon = "bi bi-netflix",
+                        Icon = "netflix.svg",
                         Name = "Netflix"
                     },
                     new
                     {
                         Id = 2,
-                        Icon = "bi bi-apple tv",
+                        Icon = "appletv.svg",
                         Name = "Apple Tv"
                     },
                     new
                     {
                         Id = 3,
-                        Icon = "bi bi-amazon prime",
+                        Icon = "primevideo.svg",
                         Name = "Amazon Prime"
                     },
                     new
                     {
                         Id = 4,
-                        Icon = "bi bi-HbO",
+                        Icon = "hbo.svg",
                         Name = "HBO"
                     },
                     new
                     {
                         Id = 5,
-                        Icon = "bi bi-shahid",
+                        Icon = "shahid.svg",
                         Name = "Shahid"
                     },
                     new
                     {
                         Id = 6,
-                        Icon = "bi bi-disney+",
+                        Icon = "disneyplus.svg",
                         Name = "Disney+"
                     });
             });

@@ -33,12 +33,12 @@ namespace MovieZone.DataBase
 
             modelBuilder.Entity<Platform>().HasData(new Platform[]
             {
-                new Platform { Id=1, Name="Netflix", Icon="bi bi-netflix"},
-                new Platform { Id=2, Name="Apple Tv", Icon="bi bi-apple tv"},
-                new Platform { Id=3, Name="Amazon Prime", Icon="bi bi-amazon prime"},
-                new Platform { Id=4, Name="HBO", Icon="bi bi-HbO"},
-                new Platform { Id=5, Name="Shahid", Icon="bi bi-shahid"},
-                new Platform { Id=6, Name="Disney+", Icon="bi bi-disney+"},
+                new Platform { Id=1, Name="Netflix", Icon="netflix.svg"},
+                new Platform { Id=2, Name="Apple Tv", Icon="appletv.svg"},
+                new Platform { Id=3, Name="Amazon Prime", Icon="primevideo.svg"},
+                new Platform { Id=4, Name="HBO", Icon="hbo.svg"},
+                new Platform { Id=5, Name="Shahid", Icon="shahid.svg"},
+                new Platform { Id=6, Name="Disney+", Icon="disneyplus.svg"},
             });
 
             modelBuilder.Entity<MoviePlatform>().HasKey(e => new { e.MovieId, e.PlatformId });
