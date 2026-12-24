@@ -1,4 +1,37 @@
-﻿@{
+﻿@using MovieZone.Models
+@model IEnumerable<Movie>
+
+@{
     ViewData["Title"] = "Movies";
 }
-<h1>Index</h1>
+
+<a class="btn btn-primary btn-lg mb-4" asp-controller="Movies" asp-action="Create">
+    <i class="bi bi-plus-circle-dotted"></i>
+    Add Movie
+</a>
+
+<div class="movie-grid">
+@foreach (var movie in Model)
+{
+    <article class="movie-card">
+        <h2 class="movie-title">@movie.Name</h2>
+        @if (!string.IsNullOrWhiteSpace(movie.Cover))
+        {
+            var coverUrl = movie.Cover.StartsWith("/") ? movie.Cover : $"/assets/Images/Movies/{movie.Cover}";
+            <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">
+                <img class="movie-cover" src="@coverUrl" alt="@movie.Name" />
+            </a>
+        }
+        @if (movie.MoviePlatforms.Any())
+        {
+            <div class="movie-platforms">
+                @foreach (var mp in movie.MoviePlatforms)
+                {
+                    <img class="platform-icon" src="@Url.Content($"~/assets/Images/Platforms/{mp.Platform.Icon}")"
+                         alt="@mp.Platform.Name" title="@mp.Platform.Name" />
+                }
+            </div>
+        }
+    </article>
+}
+</div>

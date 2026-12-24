@@ -1,7 +1,4 @@
-﻿using MovieZone.Models;
-using MovieZone.ViewModels;
-
-namespace MovieZone.Services
+﻿namespace MovieZone.Services
 {
     public class MoviesService : IMoviesService
     {
@@ -16,13 +13,18 @@ namespace MovieZone.Services
             _imagesPath = Path.Combine(_webHostEnvironment.WebRootPath, "assets", "Images", "Movies");
         }
 
-        public IEnumerable<Movie> GetAll()
+        public IEnumerable<Movie> GetAll(string? searchTerm = null)
         {
-            return _context.Movies
+            IQueryable<Movie> movies = _context.Movies
                 .Include(m => m.MoviePlatforms)
-                    .ThenInclude(mp => mp.Platform)
-                .AsNoTracking()
-                .ToList();
+                    .ThenInclude(mp => mp.Platform);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+                movies = movies.Where(movie => movie.Name.Contains(searchTerm));
+
+            return movies
+            .AsNoTracking()
+            .ToList();
         }
 
         public Movie? GetById(int id)
@@ -34,7 +36,7 @@ namespace MovieZone.Services
                 .AsNoTracking()
                 .SingleOrDefault(m => m.Id == id);
         }
-
+        
         public async Task Create(CreateMovieFormViewModel model)
         {
             string coverName = string.Empty;
@@ -65,6 +67,24 @@ namespace MovieZone.Services
             await _context.SaveChangesAsync();
         }
 
-     
+        public async Task<bool> Delete(int id)
+        {
+            var movie = await _context.Movies.FindAsync(id);
+            if (movie is null) 
+                   return false;
+            
+            _context.Movies.Remove(movie);
+            await _context.SaveChangesAsync();
+
+            if (!string.IsNullOrWhiteSpace(movie.Cover)
+                && string.Equals(Path.GetFileName(movie.Cover), movie.Cover, StringComparison.Ordinal))
+            {
+                var coverPath = Path.Combine(_imagesPath, movie.Cover);
+                if (File.Exists(coverPath))
+                    File.Delete(coverPath);
+            }
+
+            return true;
+        }
     }
 }

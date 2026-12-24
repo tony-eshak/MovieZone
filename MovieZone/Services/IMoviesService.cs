@@ -1,12 +1,10 @@
-﻿using MovieZone.Models;
-using MovieZone.ViewModels;
-
-namespace MovieZone.Services
+﻿namespace MovieZone.Services
 {
     public interface IMoviesService
     {
-        IEnumerable<Movie> GetAll();
+        IEnumerable<Movie> GetAll(string? searchTerm = null);
         Movie? GetById(int id);
         Task Create(CreateMovieFormViewModel model);
+        Task<bool> Delete(int id);
     }
 }

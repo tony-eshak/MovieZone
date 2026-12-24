@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using MovieZone.ViewModels;
 
 namespace MovieZone.Controllers
@@ -19,9 +20,10 @@ namespace MovieZone.Controllers
             _moviesService = moviesService;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(string? searchTerm)
         {
-            return View();
+            var movies = _moviesService.GetAll(searchTerm);
+            return View(movies);
         }
 
         public IActionResult Details(int id)
@@ -32,6 +34,28 @@ namespace MovieZone.Controllers
 
             return View(movie);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (!await _moviesService.Delete(id))
+                return NotFound();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        //[HttpDelete("{id}")]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Delete(int id)
+        //{
+        //    if (!await _moviesService.Delete(id))
+        //        return NotFound();
+
+        //    return RedirectToAction(nameof(Index));
+        //}
+
 
         [HttpGet]
         public IActionResult Create()
@@ -57,7 +81,7 @@ namespace MovieZone.Controllers
 
             await _moviesService.Create(model);
 
-            return RedirectToAction(nameof(HomeController.Index), "Home");
+            return RedirectToAction(nameof(Index));
         }
     }
 }
