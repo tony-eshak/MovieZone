@@ -7,7 +7,5 @@
         Task Create(CreateMovieFormViewModel model);
         Task<bool> Delete(int id);
 
-       // Task<bool> Edit(int id);
-
     }
 }
