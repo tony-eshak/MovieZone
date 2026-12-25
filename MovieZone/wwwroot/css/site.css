@@ -168,27 +168,60 @@ a.navbar-brand:hover {
   text-align: start;
 }
 
-/*start my custom style*/
 
-/* Add Movie page: form on the left, cover preview on the right */
 .create-movie-layout {
     display: flex;
     gap: 2rem;
     align-items: flex-start;
 }
 
-.create-movie-form {
-    flex: 1 1 0;
+.cover-preview.d-none {
+    display: none;
+}
+
+.create-movie-preview {
+    display: none;
+}
+
+    .create-movie-preview.has-cover {
+        display: flex;
+    }
+
+.create-movie-form,
+.create-movie-preview {
+    flex: 0 0 calc(55% - 1rem);
+    width: calc(55% - 1rem);
     min-width: 0;
 }
 
 .create-movie-preview {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
     position: sticky;
     top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: none;
+}
+
+.cover-preview {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 160px);
+    object-fit: contain;
+    border: 8px solid #fff;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.cover-preview-placeholder {
+    color: none;
+    font-size: 1rem;
+    text-align: center;
+    margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -196,24 +229,16 @@ a.navbar-brand:hover {
         flex-direction: column;
     }
 
-    .create-movie-form {
-        flex-basis: auto;
-        max-width: 100%;
+    .create-movie-form,
+    .create-movie-preview {
+        flex: 1 1 100%;
         width: 100%;
+        position: static;
+        min-height: 260px;
     }
 }
 
-.cover-preview {
-    width: 100%;
-    height: calc(100vh - 140px);
-    min-height: 400px;
-    object-fit: fill;
-    border: 8px solid #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
 
-/* Platform icons shown under each movie cover */
 .movie-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -258,7 +283,7 @@ a.navbar-brand:hover {
     width: 100%;
     height: 420px;
     object-fit: contain;
-    background-color: #f8f9fa;
+    background-color: #fff;
 }
 
 .movie-platforms {
@@ -283,7 +308,7 @@ a.navbar-brand:hover {
     }
 }
 
-/* Movie details page: big cover on the left, info on the right */
+
 .movie-details {
     display: flex;
     gap: 2.5rem;
@@ -297,7 +322,7 @@ a.navbar-brand:hover {
     object-fit: contain;
     border: 8px solid #fff;
     border-radius: 8px;
-    background-color: #f8f9fa;
+    background-color: #fff;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -332,4 +357,3 @@ a.navbar-brand:hover {
     }
 }
 
-/*End my custom style */
